@@ -14,30 +14,29 @@ public class Program {
         Scanner sc = new Scanner(System.in);
         DateTimeFormatter dtm = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
-        System.out.println("Entre com os dados do aluguel");
-        System.out.print("Modelo do carro: ");
+        System.out.println("Enter rental data");
+        System.out.print("Car model: ");
         String carModel = sc.nextLine();
-        System.out.print("Retirada (dd/MM/yyyy hh:mm): ");
+        System.out.print("Pickup (dd/MM/yyyy HH:mm): ");
         LocalDateTime start = LocalDateTime.parse(sc.nextLine(), dtm);
-        System.out.print("Retorno (dd/MM/yyyy hh:mm): ");
+        System.out.print("Return (dd/MM/yyyy HH:mm): ");
         LocalDateTime finish = LocalDateTime.parse(sc.nextLine(), dtm);
 
         CarRental cr = new CarRental(start, finish, new Vehicle(carModel));
-        BrazilTaxService taxService = new BrazilTaxService();
 
-        System.out.print("Entre com o preço por hora: ");
+        System.out.print("Enter hourly rate: ");
         double pricePerHour = sc.nextDouble();
-        System.out.print("Entre com o preço por dia: ");
+        System.out.print("Enter daily rate: ");
         double pricePerDay = sc.nextDouble();
 
-        RentalService rentalService = new RentalService(pricePerDay, pricePerDay, new BrazilTaxService());
+        RentalService rentalService = new RentalService(pricePerHour, pricePerDay, new BrazilTaxService());
 
         rentalService.processInvoice(cr);
 
-        System.out.println("FATURA:");
-        System.out.println("Pagamento básico: " + cr.getInvoice().getBasicPayment());
-        System.out.println("Imposto: " + cr.getInvoice().getTax());
-        System.out.println("Pagamento total: " + cr.getInvoice().getTotalPayment());
+        System.out.println("INVOICE:");
+        System.out.println("Basic payment: " + cr.getInvoice().getBasicPayment());
+        System.out.println("Tax: " + cr.getInvoice().getTax());
+        System.out.println("Total payment: " + cr.getInvoice().getTotalPayment());
 
 
 
